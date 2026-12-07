@@ -20,11 +20,11 @@ export default function HomePage() {
         <section className="mt-5 rounded-2xl bg-plum px-5 py-8 text-white sm:px-8 sm:py-10 lg:px-12 lg:py-14">
           <p className="text-xs font-bold uppercase tracking-[.2em] text-gold">DDUECSF presents</p>
           <h1 className="mt-5 max-w-3xl text-4xl font-black leading-[1.02] tracking-[-.05em] sm:text-5xl lg:text-7xl">
-            100 Days Left
+            50 Days Left
             <span className="mt-2 block text-gold">A night to give thanks.</span>
           </h1>
           <p className="mt-5 max-w-2xl text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
-            Gather in joy. Celebrate in faith. Make memories together in an unforgettable overnight fellowship experience.
+            Gather in joy. Celebrate in faith. Make memories together in an unforgettable fellowship experience.
           </p>
           <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/20 pt-5 text-sm font-semibold text-white/90">
             <span className="inline-flex items-center gap-2"><CalendarDays className="h-4 w-4 text-gold" />{eventDetails.date}</span>
@@ -39,7 +39,7 @@ export default function HomePage() {
               Your place starts here.
             </h2>
             <p className="mt-3 text-sm leading-6 text-ink/75 sm:text-base">
-              Send 500 birr to either account. Then upload a screenshot of your payment receipt with your registration.
+              Send 1500 birr to either account. Then upload a screenshot of your payment receipt with your registration.
             </p>
 
             <div className="mt-6 divide-y divide-plum/20 border-y border-plum/20">
