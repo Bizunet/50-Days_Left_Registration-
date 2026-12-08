@@ -2,7 +2,7 @@
 
 import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertCircle, ArrowRight, CheckCircle2, ImagePlus, LoaderCircle, Sandwich, Shirt, Trash2 } from "lucide-react";
+import { AlertCircle, ArrowRight, CheckCircle2, ImagePlus, LoaderCircle, Trash2 } from "lucide-react";
 
 const MAX_RECEIPT_SIZE = 4 * 1024 * 1024;
 
@@ -126,28 +126,6 @@ export default function RegistrationForm() {
 
   return (
     <form onSubmit={submit} className="min-w-0 rounded-2xl bg-oatmeal p-5 sm:p-7 lg:p-8" noValidate>
-      <div className="mb-6 border-b border-plum/20 pb-5">
-        <p className="text-xs font-bold uppercase tracking-[.18em] text-accent">Before you register</p>
-        <h3 className="mt-2 text-lg font-black tracking-tight text-ink sm:text-xl">
-          A few things to know
-        </h3>
-        <div className="mt-4 grid gap-4 text-sm leading-6 sm:grid-cols-2 sm:gap-6">
-          <div className="flex items-start gap-3">
-            <Shirt className="mt-0.5 h-5 w-5 shrink-0 text-plum" aria-hidden="true" />
-            <p className="text-ink/75">
-              <span className="text-base font-extrabold text-ink sm:text-lg">Dress code: Black &amp; White.</span>{" "}
-              Please wear full black, full white, or a combination.
-              {" "}ነጭ በነጭ ፣ ጥቁር በጥቁር ወይም ነጭና ጥቁር ቀላቅላችሁ መልበስ ትችላላችሁ።
-            </p>
-          </div>
-          <div className="flex items-start gap-3">
-            <Sandwich className="mt-0.5 h-5 w-5 shrink-0 text-plum" aria-hidden="true" />
-            <p className="text-ink/75">
-              <span className="text-base font-extrabold text-ink sm:text-lg">Bring a snack</span> to share and enjoy during the overnight program.
-            </p>
-          </div>
-        </div>
-      </div>
       <div className="mb-5">
         <h3 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">Attendee details</h3>
         <p className="mt-1 text-sm text-ink/70">All fields are required for your event pass.</p>

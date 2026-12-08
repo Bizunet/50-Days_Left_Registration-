@@ -26,6 +26,7 @@ function ticketIdFromCode(value: unknown): string | null {
 }
 
 export async function POST(request: Request) {
+  
   try {
     if (!(await isAdminAuthenticated())) {
       return NextResponse.json({ error: "Please sign in to check in guests." }, { status: 401 });
