@@ -27,8 +27,18 @@ export async function sendRegistrationConfirmation({
 }: RegistrationConfirmation) {
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, EMAIL_FROM } = process.env;
   const port = Number(SMTP_PORT);
-  if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASS || !EMAIL_FROM || !Number.isInteger(port) || port < 1 || port > 65535) {
-    throw new Error("Configure SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, and EMAIL_FROM to send registration confirmations.");
+  const missingSettings = [
+    ["SMTP_HOST", SMTP_HOST],
+    ["SMTP_PORT", SMTP_PORT],
+    ["SMTP_USER", SMTP_USER],
+    ["SMTP_PASS", SMTP_PASS],
+    ["EMAIL_FROM", EMAIL_FROM],
+  ].filter(([, value]) => !value).map(([name]) => name);
+  if (missingSettings.length > 0) {
+    throw new Error(`Missing SMTP environment variables: ${missingSettings.join(", ")}.`);
+  }
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error("SMTP_PORT must be a valid port number, usually 465 or 587.");
   }
 
   const transporter = nodemailer.createTransport({

@@ -109,7 +109,7 @@ export default function RegistrationForm() {
       }
       setSuccess(true);
       setMessage("You’re registered! Your digital pass is ready.");
-      router.push(`/ticket/${result.ticketId}`);
+      router.push(`/ticket/${result.ticketId}?confirmation=${result.emailSent ? "sent" : "failed"}`);
     } catch {
       setSuccess(false);
       setMessage("We couldn’t reach the registration service. Please try again.");
@@ -190,7 +190,7 @@ export default function RegistrationForm() {
         )}
       </div>
       {message && (
-        <div role={success ? "status" : "alert"} className={`mt-6 flex items-start gap-2 rounded-lg px-4 py-3 text-sm ${success ? "bg-plum/10 text-plum" : "border border-gold/50 bg-oatmeal text-ink"}`}>
+        <div role={success ? "status" : "alert"} className={`mt-6 flex items-start gap-2 rounded-lg border px-4 py-3 text-sm ${success ? "border-green-200 bg-green-50 text-green-800" : "border-red-200 bg-red-50 text-red-800"}`}>
           {success ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" /> : <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />}
           {message}
         </div>

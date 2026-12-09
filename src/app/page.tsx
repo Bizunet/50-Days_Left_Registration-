@@ -20,7 +20,7 @@ export default function HomePage() {
         <section className="mt-5 rounded-2xl bg-plum px-5 py-8 text-white sm:px-8 sm:py-10 lg:px-12 lg:py-14">
           <p className="text-xs font-bold uppercase tracking-[.2em] text-gold">DDUECSF presents</p>
           <h1 className="mt-5 max-w-3xl text-4xl font-black leading-[1.02] tracking-[-.05em] sm:text-5xl lg:text-7xl">
-            50 Days Left
+            500 Days Left
             <span className="mt-2 block text-gold">A night to give thanks.</span>
           </h1>
           <p className="mt-5 max-w-2xl text-sm leading-6 text-white/85 sm:text-base sm:leading-7">

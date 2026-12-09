@@ -5,6 +5,8 @@ import { isValidReceiptReference } from "@/lib/payment-receipt";
 import { sendRegistrationConfirmation } from "@/lib/registration-email";
 import { validateAttendee } from "@/lib/validation";
 
+export const runtime = "nodejs";
+
 export async function POST(request: Request) {
   let body: unknown;
   try {
@@ -34,6 +36,7 @@ export async function POST(request: Request) {
       },
       select: { id: true },
     });
+    let emailSent = false;
     try {
       const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? new URL(request.url).origin;
       const ticketUrl = new URL(`/ticket/${encodeURIComponent(attendee.id)}`, appUrl).toString();
@@ -42,12 +45,13 @@ export async function POST(request: Request) {
         fullName: validated.data.full_name,
         ticketUrl,
       });
+      emailSent = true;
     } catch (emailError) {
       const message = emailError instanceof Error ? emailError.message : "Unknown email delivery error";
       console.error("Registration succeeded, but the confirmation email could not be sent.", message);
     }
 
-    return NextResponse.json({ ticketId: attendee.id }, { status: 201 });
+    return NextResponse.json({ ticketId: attendee.id, emailSent }, { status: 201 });
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
       const target = Array.isArray(error.meta?.target) ? error.meta.target.join(" ") : String(error.meta?.target ?? "");
